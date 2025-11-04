@@ -70,8 +70,8 @@ class ApiClient {
       );
 
       // Save tokens
-      await _storage.write(key: _accessTokenKey, value: response.data['access']);
-      await _storage.write(key: _refreshTokenKey, value: response.data['refresh']);
+      await _storage.write(key: _accessTokenKey, value: response.data['access_token']);
+      await _storage.write(key: _refreshTokenKey, value: response.data['refresh_token']);
 
       // Return user info
       return User.fromJson(response.data['user']);
@@ -91,11 +91,11 @@ class ApiClient {
 
       final response = await _dio.post(
         '/auth/refresh',
-        data: {'refresh': refreshToken},
+        data: {'refresh_token': refreshToken},
       );
 
       // Save new access token
-      await _storage.write(key: _accessTokenKey, value: response.data['access']);
+      await _storage.write(key: _accessTokenKey, value: response.data['access_token']);
       return true;
     } catch (e) {
       return false;
@@ -105,7 +105,7 @@ class ApiClient {
   /// Get current user information
   Future<User> getCurrentUser() async {
     try {
-      final response = await _dio.get('/auth/me');
+      final response = await _dio.get('/users/me');
       return User.fromJson(response.data);
     } on DioException catch (e) {
       if (e.response?.statusCode == 401) {

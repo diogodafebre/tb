@@ -1,6 +1,18 @@
 =============================================================================
-COMMANDES POWERSHELL - DOMOTICS ACCESS V1
+COMMANDES POWERSHELL - DOMOTICS ACCESS V1 (CORRIGÉES)
 =============================================================================
+
+PRÉREQUIS
+=============================================================================
+- Python 3.11+ installé avec pip
+- MySQL Server 8.0+ (service démarré)
+- Redis pour Windows (service démarré) - https://github.com/tporadowski/redis/releases
+- Flutter SDK installé et dans le PATH
+- Environnement virtuel Python créé dans backend/
+
+Pour vérifier Redis : redis-cli ping (doit répondre "PONG")
+Pour vérifier MySQL : Get-Service MySQL* (doit être "Running")
+
 
 TERMINAL 1 - BACKEND
 =============================================================================
@@ -11,13 +23,17 @@ cd C:\Users\diogo\Documents\BACHELOR\Domotics-Acces\backend
 # 2. Activer l'environnement virtuel Python
 .\venv\Scripts\Activate.ps1
 
-# 3. Importer les données de test dans MySQL
-Get-Content seed_fixed.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p move_acces
+# 3. Vérifier que Redis tourne
+redis-cli ping
+# Si erreur : Start-Service Redis
 
-# 4. Vérifier que l'import a fonctionné (optionnel)
-& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "SELECT user_email, user_nom, user_prenom FROM users WHERE user_email='test@example.com';" move_acces
+# 4. Importer les données de test dans MySQL (UTILISER seed.sql, PAS seed_fixed.sql)
+Get-Content seed.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p move_acces
 
-# 5. Lancer le serveur FastAPI
+# 5. Vérifier que l'import a fonctionné (optionnel)
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "SELECT email, nom, prenom FROM users WHERE email='test@example.com';" move_acces
+
+# 6. Lancer le serveur FastAPI
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 # ✅ Backend doit afficher : "Uvicorn running on http://0.0.0.0:8000"
@@ -72,7 +88,8 @@ RACCOURCIS
 Backend seul (Terminal 1) :
 cd C:\Users\diogo\Documents\BACHELOR\Domotics-Acces\backend
 .\venv\Scripts\Activate.ps1
-Get-Content seed_fixed.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p move_acces
+redis-cli ping
+Get-Content seed.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p move_acces
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 Flutter seul (Terminal 2) :
@@ -86,8 +103,11 @@ NOTES IMPORTANTES
 =============================================================================
 
 - Le backend DOIT tourner AVANT de lancer Flutter
+- Redis ET MySQL doivent être démarrés (services Windows)
 - Pour émulateur Android : utiliser http://10.0.2.2:8000
 - Pour device physique : utiliser http://VOTRE_IP_LOCALE:8000
 - Trouver votre IP avec : ipconfig (chercher "Adresse IPv4")
-- MySQL doit être démarré (vérifier avec : Get-Service MySQL*)
-- Si erreur sur seed_fixed.sql, les données existent déjà (c'est OK)
+- Vérifier MySQL : Get-Service MySQL* (doit être "Running")
+- Vérifier Redis : redis-cli ping (doit répondre "PONG")
+- Si erreur sur seed.sql, les données existent déjà (c'est OK)
+- ⚠️ UTILISER seed.sql et NON seed_fixed.sql (colonnes incompatibles)
