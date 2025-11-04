@@ -1,18 +1,15 @@
-"""Password hashing and verification using Argon2id."""
+"""Password hashing and verification using bcrypt."""
 from passlib.context import CryptContext
 
-# Use Argon2id for password hashing (recommended for security)
+# Use bcrypt for password hashing (as per V1 requirements)
 pwd_context = CryptContext(
-    schemes=["argon2"],
+    schemes=["bcrypt"],
     deprecated="auto",
-    argon2__memory_cost=65536,  # 64 MB
-    argon2__time_cost=3,  # 3 iterations
-    argon2__parallelism=4,  # 4 parallel threads
 )
 
 
 def hash_password(password: str) -> str:
-    """Hash a password using Argon2id.
+    """Hash a password using bcrypt.
 
     Args:
         password: Plain text password

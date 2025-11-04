@@ -8,3 +8,6 @@ SQLAlchemy==2.0.25
 mysqlclient==2.2.1
 python-dotenv==1.0.0
 email-validator==2.1.0
+redis==5.0.1
+asyncmy==0.2.9
+prometheus-fastapi-instrumentator==6.1.0

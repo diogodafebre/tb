@@ -14,7 +14,7 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      id: json['id'] as int,
+      id: json['user_id'] as int,
       email: json['email'] as String,
       prenom: json['prenom'] as String?,
       nom: json['nom'] as String?,

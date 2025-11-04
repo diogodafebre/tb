@@ -2,7 +2,7 @@
 -- This creates a test user with email: test@example.com and password: admin
 
 -- Insert test user in users table
-INSERT INTO users (user_nom, user_prenom, user_email, user_telephone, user_rue, user_npa, user_localite, user_date_naissance)
+INSERT INTO users (nom, prenom, email, tel, rue, npa, localite, date_naissance)
 VALUES (
     'Dupont',
     'Alice',
@@ -13,17 +13,17 @@ VALUES (
     'Martigny',
     '1990-01-15'
 )
-ON DUPLICATE KEY UPDATE user_nom=user_nom;
+ON DUPLICATE KEY UPDATE nom=nom;
 
 -- Insert credentials in acces_app table
 -- Password hash for "admin" generated with bcrypt
-INSERT INTO acces_app (user_email, acces_password)
+INSERT INTO acces_app (email, password_hash)
 VALUES (
     'test@example.com',
     '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYtPZJqU6F6'
 )
-ON DUPLICATE KEY UPDATE acces_password=VALUES(acces_password);
+ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash);
 
 -- Verify the data was inserted
-SELECT user_email, user_nom, user_prenom FROM users WHERE user_email = 'test@example.com';
-SELECT user_email FROM acces_app WHERE user_email = 'test@example.com';
+SELECT email, nom, prenom FROM users WHERE email = 'test@example.com';
+SELECT email FROM acces_app WHERE email = 'test@example.com';
